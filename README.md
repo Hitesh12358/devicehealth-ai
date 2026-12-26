@@ -14,34 +14,66 @@ Extract the entire project to its own folder outside existing Git repositories. 
 
 The browser uses synthetic readings and precomputed Isolation Forest scores from generate.py. Each device has 1,344 synthetic training samples covering 14 days. The model uses CPU load, memory usage and system drive free space, with 100 trees and a 2% contamination parameter. Larger scores indicate more unusual behaviour. Three successive anomalies, three CPU or memory readings at or above 90%, or less than 10% free trigger a review. These are illustrative triage rules. No external tickets or repairs occur.
 
-## Check your own Windows laptop
+## DH2 Windows pilot
 
-Use an authorised test laptop and a private, non-synchronised project directory. Requires Windows PowerShell, Python 3.11 with the py launcher and access to a trusted Python package index for setup. Read Collect.ps1 and Laptop.cmd first. Double-click **Laptop.cmd** for one observation and a local report. It builds its own .venv. Repeat manually for more readings. No background task is created. If policy blocks the collector, use an IT-approved signed script. Run as a normal user. Disk reliability readings are optional and may be unavailable.
+Run these commands from the checkout in Windows PowerShell as an authorised ordinary user. Use Python 3.11 and the project environment. For a fresh checkout, prepare the environment once.
 
-Local data stays under %LOCALAPPDATA%\\DeviceHealthAI outside this checkout. The random ID is scoped to the user profile, and reimaging or changing accounts may change it. No usernames, hostnames, serial numbers, passwords, document contents, browsing history or network addresses are requested in the sample. Protect pseudonymous records. Deleting the data folder removes history and the ID. No retention job is installed.
+```powershell
+py -3.11 -m venv .venv
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install -r requirements.txt
+& $py -m pip check
+```
 
-A single snapshot shows CPU, RAM, free system drive space and optional battery charge, disk temperature and wear. Charge is not battery health. Temperature and wear are maxima across reporting drives. Zero wear can be unreliable. Collection and reporting stay on the device. Use the static demo to present to clients. Do not publish screenshots of real telemetry.
+### Manual operation
 
-The pilot rules check low space and sustained pressure across three readings 10–20 minutes apart. Its separate model uses a rolling historical baseline, one record per 15-minute slot for up to 28 days, excluding the latest day, with 200 occupied slots over at least seven days. The pilot uses the automatic Isolation Forest threshold, unlike the fixed synthetic demo configuration. It scores only the latest sample. Reporting gaps over 45 minutes are stale. Results need human interpretation. Repeated 15-minute samples over at least eight days are needed before the model can score. Re-running the script once does not create a training history.
+Double-click **Laptop.cmd** for one collection and the local report. The commands below show the individual operations. Import reads the trusted inbox without modifying it. The report command uses SQLite directly. Running health.py also updates the original CSV and JSON exports. Only the collect command below samples hardware.
 
-## Development and checks
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py dh.py import
+& $py dh.py collect
+& $py dh.py summary
+& $py dh.py features
+& $py dh.py report
+Start-Process "$env:LOCALAPPDATA\DeviceHealthAI\health-output\report.html"
+& $py dh.py retention-preview
+```
 
-From the extracted project root in PowerShell, with Python 3.11:
+Collect.ps1 and scripts/run_collection.cmd are alternative single-run entry points. The database is %LOCALAPPDATA%\DeviceHealthAI\database\devicehealth.db. Raw observations, reports and policy settings belong outside Git. Keep the profile directory private. Retention defaults are 30 days for JSON and operational logs and 180 days for SQLite observations. Preview only counts eligible records.
 
-    py -3.11 -m venv .venv
-    .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
-    .\\.venv\\Scripts\\python.exe -m unittest -v
-    .\\.venv\\Scripts\\python.exe health.py --demo
+### Optional scheduling
 
-The last command writes a separate three-device diagnostic fixture to the demo-output folder under the local data directory. It never changes the 24-device browser demo. To regenerate the browser fixture deliberately, run the following from the root. Node is optional for scripted checks.
+The default is inactive. Preview and status are safe to run before approval.
 
-    .\\.venv\\Scripts\\python.exe generate.py
-    node test.cjs
+```powershell
+.\scripts\scheduler.ps1 Preview
+.\scripts\scheduler.ps1 Status
+```
 
-## First GitHub push
+After separate activation approval, use the relevant command individually. The task runs every 15 minutes under the current interactive user with limited privileges, requires no password and opens no dashboard. It tolerates sleep gaps. Removal prompts for confirmation and leaves history intact.
 
-Publish.cmd is configured for Hitesh12358/devicehealth-ai only. Other developers should use their own remote. For first use, create an empty private repository with that name. Do not add a README, licence or gitignore on GitHub. Run Publish.cmd from a new clean extraction. Review the file list before confirming. Git for Windows handles GitHub sign-in. The script uses no forced push or saved token. Git commit metadata includes your configured author name and email.
+| Operation | PowerShell |
+| --- | --- |
+| Install | `.\scripts\scheduler.ps1 Install -Minutes 15` |
+| Pause | `.\scripts\scheduler.ps1 Pause` |
+| Resume | `.\scripts\scheduler.ps1 Resume` |
+| Remove | `.\scripts\scheduler.ps1 Remove` |
 
-For recovery after a partial run, inspect git status, git remote -v and git log -1. If the remote is correct and the initial commit exists, retry git push -u origin main. If the commit has not been made, review git diff --cached --stat and commit the staged source first. Never force-push into an existing repository.
+### Engineering guide
 
-The release .gitignore allows only reviewed source paths. Extend this list intentionally for future source files. Never put real observations, generated reports, secrets or submitted incident records in dist or version control. Keep the personal predictive maintenance and NALITS repositories separate.
+- [Architecture, schema, rules and baseline eligibility](docs/architecture.md)
+- [Measurements and event windows](docs/data_dictionary.md)
+- [Privacy and permissions](docs/privacy.md)
+- [Troubleshooting, backup and recovery](docs/troubleshooting.md)
+- [Verification scope and DH3 plan](docs/dh2_completion_report.md)
+
+### Regression checks
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v
+.\.venv\Scripts\python.exe health.py --demo
+node test.cjs
+```
+
+The Windows suite builds a task preview using the local scheduler provider. It never installs a task. Node is optional for the browser regression. The three-device diagnostic demo writes only to demo-output. Run generate.py only when intentionally rebuilding the seeded 24-device fixture. Publish.cmd is a legacy initial-release launcher and is unnecessary in an existing checkout.

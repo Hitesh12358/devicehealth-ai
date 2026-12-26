@@ -1,4 +1,4 @@
-# Initial release allowlist. Explicitly review additions to this list.
+# Public source allowlist. Explicitly review additions to this list.
 *
 !/.gitignore
 !/.gitattributes
@@ -16,3 +16,31 @@
 !/dist/index.html
 !/dist/app.js
 !/dist/data.js
+!/dh.py
+!/src/
+!/src/devicehealth/
+!/src/devicehealth/__init__.py
+!/src/devicehealth/cli.py
+!/src/devicehealth/collector.py
+!/src/devicehealth/config.py
+!/src/devicehealth/features.py
+!/src/devicehealth/ingestion.py
+!/src/devicehealth/readiness.py
+!/src/devicehealth/reporting.py
+!/src/devicehealth/rules.py
+!/src/devicehealth/schemas.py
+!/src/devicehealth/storage.py
+!/src/devicehealth/validation.py
+!/tests/
+!/tests/__init__.py
+!/tests/test_dh2.py
+!/scripts/
+!/scripts/probe.ps1
+!/scripts/run_collection.cmd
+!/scripts/scheduler.ps1
+!/docs/
+!/docs/architecture.md
+!/docs/data_dictionary.md
+!/docs/dh2_completion_report.md
+!/docs/privacy.md
+!/docs/troubleshooting.md

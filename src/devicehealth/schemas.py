@@ -1,0 +1,73 @@
+CORE = ["cpu_pct", "memory_pct", "system_free_pct"]
+OLD = ["battery_charge_pct", "disk_temp_c", "disk_wear_pct"]
+SYSTEM = CORE + [
+    "logical_count",
+    "cores",
+    "current_mhz",
+    "max_mhz",
+    "installed_bytes",
+    "visible_bytes",
+    "available_bytes",
+    "used_bytes",
+    "pagefile_bytes",
+    "pages_sec",
+    "total_disk_bytes",
+    "free_disk_bytes",
+    "used_disk_bytes",
+    "uptime_sec",
+    "restart_pending",
+    "received_bytes",
+    "sent_bytes",
+    "network_errors",
+    "thermal_zone_c",
+]
+DISK = [
+    "temperature_c",
+    "wear_pct",
+    "power_hours",
+    "read_errors",
+    "write_errors",
+    "read_uncorrected",
+    "write_uncorrected",
+    "max_read_ms",
+    "max_write_ms",
+    "max_flush_ms",
+    "activity_pct",
+    "avg_read_ms",
+    "avg_write_ms",
+]
+BAT = [
+    "charge_pct",
+    "charging",
+    "ac",
+    "design_mwh",
+    "full_mwh",
+    "cycles",
+    "health_pct",
+    "degradation_pct",
+]
+CATEGORIES = [
+    "disk",
+    "ntfs",
+    "update",
+    "shutdown",
+    "power",
+    "hardware",
+    "acpi",
+    "network",
+    "driver",
+    "service",
+    "tpm",
+    "bitlocker",
+]
+WINDOWS = (1, 24, 168, 720)
+STATES = [
+    "valid",
+    "missing",
+    "unsupported",
+    "permission_denied",
+    "invalid",
+    "stale",
+    "collection_error",
+    "reported_zero",
+]
