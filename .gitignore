@@ -1,0 +1,18 @@
+# Initial release allowlist. Explicitly review additions to this list.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Collect.ps1
+!/health.py
+!/generate.py
+!/test_health.py
+!/test.cjs
+!/requirements.txt
+!/Demo.cmd
+!/Laptop.cmd
+!/Publish.cmd
+!/dist/
+!/dist/index.html
+!/dist/app.js
+!/dist/data.js
