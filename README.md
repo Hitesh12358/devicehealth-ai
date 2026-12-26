@@ -44,14 +44,14 @@ Collect.ps1 and scripts/run_collection.cmd are alternative single-run entry poin
 
 ### Optional scheduling
 
-The default is inactive. Preview and status are safe to run before approval.
+Cloning this repository does not install a task. Preview the definition and check for an existing task first. See the [DH2.1 operational checks](docs/troubleshooting.md) for verification, session behaviour and recovery.
 
 ```powershell
 .\scripts\scheduler.ps1 Preview
 .\scripts\scheduler.ps1 Status
 ```
 
-After separate activation approval, use the relevant command individually. The task runs every 15 minutes under the current interactive user with limited privileges, requires no password and opens no dashboard. It tolerates sleep gaps. Removal prompts for confirmation and leaves history intact.
+On an authorised machine, use the relevant command individually. Keep the checkout and virtual environment at their installed paths. The task runs every 15 minutes under the current interactive user with limited privileges, requires no password and opens no dashboard. It tolerates sleep gaps. Removal prompts for confirmation and leaves history intact.
 
 | Operation | PowerShell |
 | --- | --- |
