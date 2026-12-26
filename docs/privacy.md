@@ -1,0 +1,7 @@
+# Privacy and operating boundary
+
+Collect only on an authorised Windows profile. Keep the data directory and all recovery copies in access-controlled, private, unsynchronised storage. Local SQLite and JSON are not independently encrypted. Account permissions and host protection matter. A profile ID links records over time. Reimaging, switching accounts or losing device.id can split a history. Drive numbers can change after replacement or reconfiguration.
+
+The collector selects numeric measurements and approved status fields. Windows objects are reduced in memory. No serials, host or account names, raw log messages, event XML, network identifiers, secrets, file names, packet payloads or user activity enter the contract. No network upload, additional monitoring driver, password storage or policy override is required. Windows permissions can limit counters. Do not elevate to fill gaps.
+
+DeviceHealthAI under LocalAppData holds the identity, lock, inbox, database, reports and optional policy. Protect the entire directory including WAL, SHM, CSV and backup files. Use only trusted exports for import. Strict validation checks structure and rejects reserved demo IDs, but cannot authenticate an invented observation disguised as genuine telemetry. Keep test data in temporary databases. Present only Demo.cmd to clients. Git uses a default-deny allowlist. Review every staged file before publication.
